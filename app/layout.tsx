@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Geist, Fragment_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-grotesk",
-  display: "swap",
-});
-
-const serif = Instrument_Serif({
+const fragmentMono = Fragment_Mono({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-fragment-mono",
   display: "swap",
 });
 
@@ -53,9 +45,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} ${grotesk.variable} ${serif.variable}`}
+      className={`${geist.variable} ${fragmentMono.variable}`}
     >
-      <body className="grain">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

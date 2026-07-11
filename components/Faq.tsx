@@ -37,20 +37,25 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div>
+    <div className="overflow-hidden rounded-[24px] border border-[var(--color-line)]">
       {ITEMS.map((item, i) => {
         const isOpen = open === i;
         return (
-          <div key={item.q} className="rule">
+          <div
+            key={item.q}
+            className={`border-t border-[var(--color-line)] transition-colors duration-500 first:border-t-0 ${
+              isOpen ? "bg-[var(--color-surface)]" : "bg-[var(--color-bg)]"
+            }`}
+          >
             <button
               onClick={() => setOpen(isOpen ? null : i)}
-              className="group flex w-full items-start gap-5 py-6 text-left md:gap-8"
+              className="group flex w-full items-start gap-5 px-6 py-6 text-left md:gap-8 md:px-8"
               aria-expanded={isOpen}
             >
               <span className="index mt-1.5 shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="flex-1 font-grotesk text-lg font-medium md:text-xl">
+              <span className="flex-1 text-lg font-medium tracking-tight transition-colors duration-300 group-hover:text-[var(--color-blue)] md:text-xl">
                 {item.q}
               </span>
               <span
@@ -68,7 +73,7 @@ export default function Faq() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="max-w-2xl pb-7 pl-[3.25rem] pr-8 leading-relaxed text-[var(--color-dim)] md:pl-[4.5rem]">
+                <p className="max-w-2xl px-6 pb-7 pl-[4.2rem] pr-8 leading-relaxed text-[var(--color-dim)] md:pl-[5.5rem]">
                   {item.a}
                 </p>
               </div>

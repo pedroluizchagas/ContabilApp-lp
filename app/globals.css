@@ -1,29 +1,34 @@
 @import "tailwindcss";
 
 /* ============================================================
-   ContabilApp — editorial dark studio design system
-   Monochrome, warm. No saturated accents. Crafted typography.
+   ContabilApp — sistema de design "electric light"
+   Fundo branco, tinta quase-preta, ciano elétrico #29FFFF e
+   azul #2A29FF. Geist + Fragment Mono. Cantos generosos.
+   Motion: reveals longos, ease assinatura (0.68, 0, 0.31, 0.91).
    ============================================================ */
 @theme {
-  --color-bg: #0a0908;
-  --color-bg-2: #0f0e0c;
-  --color-panel: #131210;
-  --color-panel-2: #181612;
+  --color-bg: #ffffff;
+  --color-surface: #f6f6f6;
+  --color-surface-2: #efefef;
+  --color-line: #e3e3e3;
+  --color-line-2: #d4d4d4;
+  --color-ink: #171717;
+  --color-ink-2: #404040;
+  --color-dim: #6f6f6f;
+  --color-faint: #999999;
+  --color-cyan: #29ffff;
+  --color-blue: #2a29ff;
+  --color-lime: #9ef34a;
 
-  --color-line: rgba(236, 232, 224, 0.1);
-  --color-line-2: rgba(236, 232, 224, 0.18);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fragment-mono), ui-monospace, "SF Mono", monospace;
+}
 
-  --color-ink: #ece8e0;
-  --color-ink-2: #c7c2b8;
-  --color-dim: #918d83;
-  --color-faint: #59554d;
-
-  /* CTAs and emphasis use bone, not color */
-  --color-bone: #f2efe8;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-grotesk: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+:root {
+  /* assinatura de motion */
+  --ease-praxis: cubic-bezier(0.68, 0, 0.31, 0.91);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.26, 0.44, 1);
 }
 
 /* ---------------- base ---------------- */
@@ -33,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -41,15 +46,15 @@ body {
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv01", "cv11";
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-bg);
+  background: var(--color-cyan);
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
@@ -59,21 +64,9 @@ body {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2823;
+  background: var(--color-line-2);
   border-radius: 999px;
   border: 3px solid var(--color-bg);
-}
-
-/* film grain overlay for texture (anti-flat) */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------------- layout helpers ---------------- */
@@ -89,52 +82,76 @@ body {
   }
 }
 
-/* hairline rule used to divide sections */
 .rule {
   border-top: 1px solid var(--color-line);
 }
 
-/* small uppercase editorial label */
+/* label mono pequena */
 .eyebrow {
-  font-family: var(--font-grotesk);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-dim);
 }
 
 .index {
-  font-family: var(--font-grotesk);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
   color: var(--color-faint);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------------- typography ---------------- */
-.display {
-  font-family: var(--font-grotesk);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+/* chip pill de seção */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  background: var(--color-bg);
 }
-.serif-i {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+.chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-cyan);
 }
 
+/* ---------------- typography ---------------- */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+}
 .h1 {
-  font-size: clamp(2.7rem, 7.2vw, 6rem);
+  font-size: clamp(2.7rem, 6.8vw, 4.35rem);
+  letter-spacing: -0.055em;
 }
 .h2 {
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-size: clamp(2rem, 4.4vw, 3rem);
 }
 .lede {
-  color: var(--color-ink-2);
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.55;
+  color: var(--color-dim);
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+
+/* marca-texto ciano */
+.hl {
+  background: var(--color-cyan);
+  border-radius: 0.35em;
+  padding: 0.02em 0.16em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* ---------------- buttons ---------------- */
@@ -143,41 +160,57 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  font-family: var(--font-grotesk);
   font-weight: 500;
   font-size: 0.92rem;
+  letter-spacing: -0.02em;
   border-radius: 999px;
-  padding: 0.85rem 1.5rem;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
-    opacity 0.3s ease;
+  padding: 0.85rem 1.6rem;
+  transition: transform 0.45s var(--ease-spring), background-color 0.3s ease,
+    color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+.btn:active {
+  transform: scale(0.97);
 }
 .btn svg {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.45s var(--ease-spring);
+}
+.btn:hover svg {
+  transform: translateX(3px);
 }
 .btn-solid {
-  background: var(--color-bone);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: #fff;
 }
 .btn-solid:hover {
-  background: #fff;
+  background: var(--color-cyan);
+  color: var(--color-ink);
 }
-.btn-solid:hover svg {
-  transform: translateX(3px);
+.btn-cyan {
+  background: var(--color-cyan);
+  color: var(--color-ink);
+}
+.btn-cyan:hover {
+  background: var(--color-ink);
+  color: #fff;
 }
 .btn-line {
   border: 1px solid var(--color-line-2);
   color: var(--color-ink);
+  background: var(--color-bg);
 }
 .btn-line:hover {
-  background: rgba(236, 232, 224, 0.06);
-  border-color: var(--color-ink-2);
+  border-color: var(--color-ink);
+  background: var(--color-surface);
 }
 
-/* animated underline link */
+/* link com sublinhado animado */
 .ulink {
   position: relative;
   color: var(--color-ink);
+  transition: color 0.3s ease;
+}
+.ulink:hover {
+  color: var(--color-blue);
 }
 .ulink::after {
   content: "";
@@ -189,7 +222,7 @@ body {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.45s var(--ease-soft);
 }
 .ulink:hover::after {
   transform: scaleX(1);
@@ -198,11 +231,14 @@ body {
 
 /* ---------------- panels / matrix ---------------- */
 .panel {
-  background: var(--color-panel);
+  background: var(--color-bg);
   border: 1px solid var(--color-line);
 }
+.card {
+  background: var(--color-surface);
+}
 
-/* matrix grid with shared hairlines */
+/* grade com hairlines compartilhadas */
 .matrix {
   border: 1px solid var(--color-line);
   background: var(--color-line);
@@ -214,15 +250,16 @@ body {
   transition: background-color 0.4s ease;
 }
 .matrix > *:hover {
-  background: var(--color-bg-2);
+  background: var(--color-surface);
 }
 
-/* ---------------- reveal on scroll ---------------- */
+/* ---------------- reveal on scroll ----------------
+   Assinatura: translateY(26px) + fade, 1.4s,
+   cubic-bezier(0.68, 0, 0.31, 0.91) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(26px);
+  transition: opacity 1.4s var(--ease-praxis), transform 1.4s var(--ease-praxis);
   will-change: opacity, transform;
 }
 .reveal.in {
@@ -230,39 +267,41 @@ body {
   transform: none;
 }
 
-/* line-by-line headline mask reveal */
+/* reveal de headline linha a linha (máscara) */
 .line-mask {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 .line-mask > span {
   display: block;
-  transform: translateY(105%);
-  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(110%);
+  transition: transform 1.3s var(--ease-praxis);
 }
 .in .line-mask > span {
   transform: translateY(0);
 }
 .in .line-mask:nth-child(2) > span {
-  transition-delay: 0.08s;
+  transition-delay: 0.12s;
 }
 .in .line-mask:nth-child(3) > span {
-  transition-delay: 0.16s;
+  transition-delay: 0.24s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* nav entra com leve spring */
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
   }
-  .reveal,
-  .line-mask > span {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  .marquee-track {
-    animation: none !important;
-  }
+}
+.nav-drop {
+  animation: nav-drop 0.9s var(--ease-spring) 0.35s both;
 }
 
 /* ---------------- keyframes ---------------- */
@@ -278,15 +317,36 @@ body {
   animation: marquee 40s linear infinite;
 }
 
-@keyframes blink {
+@keyframes pulse-dot {
   0%,
   100% {
     opacity: 1;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.25;
+    opacity: 0.45;
+    transform: scale(0.75);
   }
 }
-.blink {
-  animation: blink 2s ease-in-out infinite;
+.pulse {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .line-mask > span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .nav-drop {
+    animation: none !important;
+  }
+  .marquee-track,
+  .pulse {
+    animation: none !important;
+  }
 }
