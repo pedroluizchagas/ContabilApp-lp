@@ -8,8 +8,8 @@ type Props = {
 };
 
 /**
- * Editorial, indexed section header: a hairline rule, a meta row
- * ( (01) — LABEL ), then an asymmetric heading + offset description.
+ * Cabeçalho de seção: hairline, meta row com chip pill
+ * ( (01) — CHIP ), depois heading assimétrico + descrição.
  */
 export default function SectionHeader({
   index,
@@ -21,7 +21,10 @@ export default function SectionHeader({
     <div className="rule pt-6">
       <Reveal className="flex items-center justify-between">
         <span className="index">({index})</span>
-        <span className="eyebrow">{label}</span>
+        <span className="chip">
+          <span className="dot" />
+          {label}
+        </span>
       </Reveal>
 
       <div className="mt-10 grid gap-x-10 gap-y-6 md:mt-14 md:grid-cols-12">
@@ -29,8 +32,8 @@ export default function SectionHeader({
           <h2 className="display h2 text-balance">{title}</h2>
         </Reveal>
         {description && (
-          <Reveal delay={120} className="md:col-span-4 md:self-end">
-            <p className="text-[var(--color-dim)] leading-relaxed">{description}</p>
+          <Reveal delay={200} className="md:col-span-4 md:self-end">
+            <p className="leading-relaxed text-[var(--color-dim)]">{description}</p>
           </Reveal>
         )}
       </div>
